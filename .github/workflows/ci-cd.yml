@@ -58,10 +58,10 @@ jobs:
       - name: Tag and push Docker image to Docker Hub
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          docker tag simple-calculator:latest ${{ secrets.DOCKERHUB_USERNAME }}/simple-calculator:latest
-          docker tag simple-calculator:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/simple-calculator:${{ github.sha }}
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/simple-calculator:latest
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/simple-calculator:${{ github.sha }}
+          docker tag simple-calculator:latest ${{ secrets.DOCKERHUB_USERNAME }}/final-calculator:latest
+          docker tag simple-calculator:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/final-calculator:${{ github.sha }}
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/final-calculator:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/final-calculator:${{ github.sha }}
 
   # ============================================================
   # JOB 3: Trigger Render to pull Docker Hub image & deploy container
